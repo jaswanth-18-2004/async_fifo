@@ -1,7 +1,9 @@
 # Asynchronous FIFO (SystemVerilog)
 
 ## Overview
-A dual-clock FIFO that passes data safely between two unrelated clock domains. Default size is 16 x 8.
+This project implements an asynchronous FIFO in SystemVerilog, used to transfer data safely between two clock domains that run at different, unrelated frequencies. The default configuration stores 16 words of 8 bits each.
+
+Read and write pointers are converted to Gray code and passed through two-flip-flop synchronizers to reduce the risk of metastability. The `full` and `empty` flags prevent overflow and underflow. The design is verified with a self-checking testbench that compares every word read with the word written, using a 100 MHz write clock and a ~38 MHz read clock.
 
 ## Features
 - Parameterized data width (`DW`) and address width (`AW`)
